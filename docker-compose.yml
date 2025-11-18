@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  nodeService:
+    image: node:20-alpine
+    container_name: node
+    user: "node"
+    working_dir: /home/node/app
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./:/home/node/app
+    ports:
+      - 3000:3000
+    command: >
+      sh -c "
+      npm install &&
+      npm start
+      "
